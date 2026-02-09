@@ -1,0 +1,18 @@
+title: 书签列表
+description: 浏览和预览你的可视化书签
+header:
+  title: 书签
+  subtitle: 你的可视化书签
+empty:
+  title: 还没有书签
+  hint: 和书签开始对话，创建你的第一个可视化书签
+search:
+  placeholder: 搜索书签...
+actions:
+  delete: 删除
+  rename: 重命名
+  confirmDelete: 确定要删除这个书签吗？
+loading: 加载书签中...
+preview:
+  placeholder: 选择一个书签来预览
+  loading: 加载画布中...

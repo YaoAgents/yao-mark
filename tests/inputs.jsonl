@@ -1,0 +1,3 @@
+{"id": "T001-solar-system", "input": "Visualize the solar system with planets orbiting the sun", "timeout": "10m", "assert": {"type": "contains", "value": "canvas"}}
+{"id": "T002-mindmap-zh", "input": "帮我画一个关于人工智能发展的思维导图", "timeout": "10m", "assert": {"type": "contains", "value": "canvas"}}
+{"id": "T003-timeline", "input": "Create a timeline of major tech companies from 2000 to 2025", "timeout": "10m", "assert": {"type": "contains", "value": "canvas"}}

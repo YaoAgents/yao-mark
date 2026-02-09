@@ -1,0 +1,134 @@
+<div id="mark-gallery" class="mark-page">
+  <!-- Main Content: Split Panel -->
+  <main class="main">
+    <!-- Left Panel: Canvas List -->
+    <aside class="list-panel" id="list-panel">
+      <!-- Panel Header -->
+      <div class="panel-header">
+        <div class="panel-title">
+          <h1>Mark</h1>
+          <span class="panel-subtitle" s:trans>Your Visual Bookmarks</span>
+        </div>
+        <button class="panel-toggle-btn" id="panel-collapse-btn" s:on-click="TogglePanel" title="Collapse panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <polyline points="11 17 6 12 11 7"/>
+            <polyline points="18 17 13 12 18 7"/>
+          </svg>
+        </button>
+      </div>
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="{{ '::Search canvases...' }}"
+          s:on-input="OnSearch"
+        />
+      </div>
+
+      <!-- Canvas Count -->
+      <div class="list-meta">
+        <span class="canvas-count" id="canvas-count">0 canvases</span>
+      </div>
+
+      <!-- Loading State -->
+      <div class="loading-state" id="loading-state">
+        <div class="loading-spinner"></div>
+        <span s:trans>Loading canvases...</span>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state" style="display: none">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18"/>
+            <path d="M9 21V9"/>
+          </svg>
+        </div>
+        <span class="empty-text" s:trans>No canvases yet</span>
+        <span class="empty-hint" s:trans>Start a conversation with Mark to create your first visual canvas</span>
+      </div>
+
+      <!-- Canvas List -->
+      <div class="canvas-list" id="canvas-list"></div>
+    </aside>
+
+    <!-- Expand Button (visible when panel is collapsed) -->
+    <button class="panel-expand-btn" id="panel-expand-btn" s:on-click="TogglePanel" title="Show panel" style="display: none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="13 17 18 12 13 7"/>
+        <polyline points="6 17 11 12 6 7"/>
+      </svg>
+    </button>
+
+    <!-- Right Panel: Canvas Preview -->
+    <section class="preview-panel" id="preview-panel">
+      <!-- Preview Placeholder -->
+      <div class="preview-placeholder" id="preview-placeholder">
+        <div class="placeholder-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <span class="placeholder-text" s:trans>Select a canvas to preview</span>
+      </div>
+
+      <!-- Preview Loading -->
+      <div class="preview-loading" id="preview-loading" style="display: none">
+        <div class="loading-spinner"></div>
+        <span s:trans>Loading canvas...</span>
+      </div>
+
+      <!-- Infinite Canvas Viewport (pannable & zoomable) -->
+      <div class="canvas-viewport" id="canvas-viewport">
+        <iframe
+          id="preview-frame"
+          class="preview-frame"
+          style="display: none"
+          sandbox="allow-scripts"
+          title="Canvas Preview"
+        ></iframe>
+        <!-- Transparent overlay to capture mouse events over the iframe -->
+        <div class="viewport-overlay" id="viewport-overlay"></div>
+      </div>
+
+      <!-- Info Links (source URL + user input) -->
+      <div class="info-links" id="info-links" style="display: none"></div>
+
+      <!-- Zoom Controls -->
+      <div class="zoom-controls" id="zoom-controls" style="display: none">
+        <button class="zoom-btn" id="zoom-fit-btn" s:on-click="ZoomFit" title="Fit to view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>
+          </svg>
+        </button>
+        <button class="zoom-btn" id="zoom-out-btn" s:on-click="ZoomOut" title="Zoom out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <span class="zoom-level" id="zoom-level">100%</span>
+        <button class="zoom-btn" id="zoom-in-btn" s:on-click="ZoomIn" title="Zoom in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <button class="zoom-btn" id="zoom-reset-btn" s:on-click="ZoomReset" title="Reset to 100%">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+</div>

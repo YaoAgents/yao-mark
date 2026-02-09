@@ -1,0 +1,41 @@
+{
+  "name": "{{ name }}",
+  "description": "{{ description }}",
+  "connector": "volcengine.glm-4_7",
+  "avatar": "/v1/__yao/app/icons/app.png",
+  "options": { "temperature": 0.8 },
+  "public": true,
+  "placeholder": {
+    "title": "{{ chat.title }}",
+    "description": "{{ chat.description }}",
+    "prompts": [
+      "{{ chat.prompts.0 }}",
+      "{{ chat.prompts.1 }}",
+      "{{ chat.prompts.2 }}"
+    ]
+  },
+  "tags": ["Visualization", "Canvas", "Creative"],
+  "default_mode": "chat",
+  "modes": ["chat", "task"],
+  "uses": {
+    "search": "disabled"
+  },
+  "sandbox": {
+    "image": "yaoapp/sandbox-claude-chrome:latest",
+    "command": "claude",
+    "timeout": "20m",
+    "arguments": {
+      "max_turns": 50,
+      "permission_mode": "bypassPermissions"
+    },
+    "secrets": {
+      "LLM_API_KEY": "$ENV.OPENAI_API_KEY",
+      "LLM_API_BASE": "https://api.openai.com/v1/",
+      "LLM_MODEL": "gpt-4o-mini"
+    }
+  },
+  "sort": 12,
+  "readonly": false,
+  "automated": false,
+  "mentionable": false
+}

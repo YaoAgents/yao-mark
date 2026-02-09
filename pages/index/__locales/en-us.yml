@@ -1,0 +1,18 @@
+title: Bookmark Gallery
+description: Browse and preview your visual bookmarks
+header:
+  title: Mark
+  subtitle: Your Visual Bookmarks
+empty:
+  title: No bookmarks yet
+  hint: Start a conversation with Mark to create your first visual bookmark
+search:
+  placeholder: Search bookmarks...
+actions:
+  delete: Delete
+  rename: Rename
+  confirmDelete: Delete this bookmark?
+loading: Loading bookmarks...
+preview:
+  placeholder: Select a bookmark to preview
+  loading: Loading canvas...

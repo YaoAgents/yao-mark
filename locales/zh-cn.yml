@@ -1,0 +1,9 @@
+name: 书签
+description: 可视化收藏助手 — 将网页或想法保存为精美的可视化画布。
+chat:
+  title: 新书签
+  description: 你好！我是书签，你的可视化收藏助手。粘贴一个网址或分享任何想法，我会将其转化为精美的可视化画布。你想保存什么？
+  prompts:
+    - https://github.com/nicepkg/gpt-runner
+    - 可视化展示太阳系和它的行星
+    - 创建一个关于机器学习概念的思维导图
